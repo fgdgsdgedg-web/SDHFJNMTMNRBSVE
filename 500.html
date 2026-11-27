@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f0a1e">
+<meta name="robots" content="noindex">
+<title>500 — UwU Exclusive</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0f0a1e;--card:#101014;--purple:#c084fc;--purple-dim:rgba(167,139,250,.28);
+  --text:#f3e8ff;--muted:rgba(240,240,244,.42);--border:rgba(255,255,255,.07);
+  --radius:14px;--yellow:#fbbf24;--mono:'JetBrains Mono',monospace;
+}
+body{
+  min-height:100vh;background:var(--bg);color:var(--text);
+  font-family:'Press+Start+2P',system-ui,sans-serif;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px 20px;
+}
+.bg-live{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.bg-live .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;}
+.bg-live .orb1{width:400px;height:400px;background:rgba(251,191,36,.15);top:10%;right:-15%;}
+.bg-live .orb2{width:360px;height:360px;background:rgba(139,92,246,.25);bottom:-10%;left:-10%;}
+.wrap{position:relative;z-index:1;max-width:520px;text-align:center;width:100%;}
+.badge{
+  display:inline-block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--yellow);margin-bottom:20px;padding:6px 14px;border-radius:20px;
+  border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.08);
+}
+.code{
+  font-size:clamp(72px,20vw,120px);font-weight:700;line-height:1;
+  color:var(--yellow);opacity:.9;
+}
+h1{font-size:22px;margin:14px 0 10px;}
+.lead{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:20px;}
+.card{
+  padding:20px;border-radius:var(--radius);border:1px solid var(--border);
+  background:var(--card);text-align:left;font-size:13px;color:var(--muted);line-height:1.65;
+}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;justify-content:center;}
+.btn{
+  min-height:48px;padding:12px 22px;border-radius:10px;font-family:inherit;
+  font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;display:inline-flex;align-items:center;
+}
+.btn-primary{background:var(--purple);color:#08080c;}
+.btn-secondary{border:1px solid var(--border);color:var(--text);background:transparent;}
+.logo-top{position:fixed;top:14px;left:16px;z-index:2;text-decoration:none;}
+.logo-top .brand{font-size:18px;font-weight:700;color:var(--purple);}
+</style>
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><div class="orb orb1"></div><div class="orb orb2"></div></div>
+<a href="/" class="logo-top"><span class="brand">UwU</span></a>
+<div class="wrap">
+  <span class="badge">Ошибка сервера</span>
+  <div class="code">500</div>
+  <h1>Сайт временно недоступен</h1>
+  <p class="lead">Сервер не смог обработать запрос. Обычно это проходит через несколько минут после обновления или сбоя хостинга.</p>
+  <div class="card">
+    <p style="margin-bottom:10px">Попробуй обновить страницу через 1–2 минуты. Если ошибка повторяется — напиши в Telegram с временем и что ты открывал.</p>
+    <p>API и оплата могут быть недоступны, пока идёт деплой на Vercel.</p>
+  </div>
+  <div class="actions">
+    <a href="/" class="btn btn-primary">На главную</a>
+    <a href="https://t.me/uwuratbot" class="btn btn-secondary" target="_blank" rel="noopener">Поддержка</a>
+    <button type="button" class="btn btn-secondary" onclick="location.reload()">Обновить</button>
+  </div>
+</div>
+</body>
+</html>

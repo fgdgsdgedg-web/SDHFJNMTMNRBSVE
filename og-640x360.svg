@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#281a40"/>
+      <stop offset="100%" stop-color="#0c0c10"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <rect width="640" height="360" fill="url(#glow)"/>
+  <text x="320" y="175" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="108" font-weight="700" fill="#a78bfa">UwU</text>
+  <text x="320" y="230" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-size="22" letter-spacing="0.35em" fill="rgba(240,240,244,0.45)">EXCLUSIVE EDITION</text>
+</svg>

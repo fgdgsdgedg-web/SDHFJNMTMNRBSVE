@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>404</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0f0a1e;--card:#1e1238;--border:#7c3aed;--text:#f3e8ff;--muted:rgba(243,232,255,.55);--purple:#c084fc;--green:#4ade80;--red:#f87171;--yellow:#fbbf24;--mono:'JetBrains Mono',monospace;--pixel:'Press Start 2P',cursive,monospace;--retro-shadow:4px 4px 0 #000}
+body{min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--mono),system-ui,sans-serif;padding:16px;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.wrap{max-width:1100px;margin:0 auto}
+.gate{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gate input{width:min(280px,90vw);padding:12px 14px;border-radius:2px;border:1px solid var(--border);background:#1a1030;color:var(--text);font-family:var(--mono),system-ui,sans-serif;font-size:14px;letter-spacing:.12em;text-align:center}
+.gate input:focus{outline:none;border-color:rgba(167,139,250,.45)}
+.gate .msg{margin-top:12px;max-width:280px;text-align:center;font-size:12px}
+h1{font-size:18px;color:var(--purple);margin-bottom:4px}
+.sub{font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.5}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tabs button{padding:10px 14px;border-radius:2px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;font-family:var(--mono),system-ui,sans-serif}
+.tabs button.active{background:rgba(167,139,250,.15);color:var(--purple);border-color:rgba(167,139,250,.35)}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:2px;padding:16px;margin-bottom:12px}
+.card h2{font-size:13px;color:var(--purple);margin-bottom:10px;letter-spacing:.04em}
+input,textarea,select{width:100%;padding:10px 12px;border-radius:2px;border:1px solid var(--border);background:#1a1030;color:var(--text);font-family:var(--mono),system-ui,sans-serif;font-size:13px;margin-top:6px}
+label{font-size:11px;color:var(--muted);display:block;margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.row input,.row select{flex:1;min-width:120px;margin-top:0}
+button.btn{padding:10px 14px;border-radius:2px;border:1px solid rgba(167,139,250,.35);background:rgba(167,139,250,.12);color:var(--purple);cursor:pointer;font-family:var(--mono),system-ui,sans-serif;font-size:12px;margin-top:8px}
+button.btn.primary{background:var(--purple);color:#000;border:none;font-weight:600}
+button.btn.danger{border-color:rgba(248,113,113,.4);color:var(--red);background:rgba(248,113,113,.1)}
+button.btn.ok{border-color:rgba(74,222,128,.35);color:var(--green)}
+button:disabled{opacity:.45;cursor:not-allowed}
+table{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{font-size:9px;text-transform:uppercase;color:var(--purple)}
+.tag{display:inline-block;padding:3px 8px;border-radius:2px;font-size:9px;font-weight:600;text-transform:uppercase}
+.tag.pending{background:rgba(251,191,36,.15);color:var(--yellow)}
+.tag.confirmed{background:rgba(74,222,128,.12);color:var(--green)}
+.tag.rejected{background:rgba(248,113,113,.12);color:var(--red)}
+.tag.banned{background:rgba(248,113,113,.2);color:var(--red)}
+.tag.ok{background:rgba(74,222,128,.12);color:var(--green)}
+.msg{padding:10px;border-radius:2px;margin-top:8px;font-size:12px}
+.msg.ok{background:rgba(74,222,128,.12);color:var(--green)}
+.msg.err{background:rgba(248,113,113,.12);color:var(--red)}
+.hide{display:none}
+.device-row{cursor:pointer;padding:10px;border-radius:2px;border:1px solid var(--border);margin-top:8px;transition:border-color .2s}
+.device-row:hover{border-color:rgba(167,139,250,.35)}
+.device-row.banned{border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.06)}
+.device-row.online{border-color:rgba(74,222,128,.4);box-shadow:0 0 0 1px rgba(74,222,128,.15)}
+.ctx-menu{position:fixed;z-index:500;min-width:200px;background:#121218;border:1px solid var(--border);border-radius:10px;padding:6px;box-shadow:0 12px 40px rgba(0,0,0,.5);display:none}
+.ctx-menu.open{display:block}
+.ctx-menu button{width:100%;text-align:left;padding:10px 12px;border:none;background:transparent;color:var(--text);font-size:12px;border-radius:6px;cursor:pointer;font-family:var(--mono),system-ui,sans-serif}
+.ctx-menu button:hover{background:rgba(167,139,250,.12);color:var(--purple)}
+.promo-card{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;margin-top:8px;background:#1a1030}
+.promo-card.off{opacity:.5}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:10px}
+.price-item label{font-size:10px;margin-top:0}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sys-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding:10px 12px;border-radius:10px;background:#1a1030;border:1px solid var(--border);font-size:11px}
+.sys-bar span{padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.04)}
+.sys-bar .ok{color:var(--green)}.sys-bar .bad{color:var(--red)}
+.login-steps{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:10px;padding-left:18px}
+.banner-tabs{display:flex;gap:6px;margin-bottom:12px}
+.banner-tabs button{padding:8px 12px;border-radius:2px;border:1px solid var(--border);background:#1a1030;color:var(--muted);cursor:pointer;font-size:11px}
+.banner-tabs button.active{color:var(--purple);border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.1)}
+.banner-pane{display:none}.banner-pane.active{display:block}
+.status-pill{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;margin-left:6px;background:rgba(74,222,128,.15);color:var(--green)}
+.status-pill.off{background:rgba(255,255,255,.06);color:var(--muted)}
+@media(max-width:640px){
+  body{padding:12px}
+  .tabs button{padding:8px 10px;font-size:10px}
+  table{font-size:10px}
+  th,td{padding:6px 4px}
+}
+
+
+/* ========== ADMIN RETROUI FULL ========== */
+*{border-radius:0!important;box-sizing:border-box;}
+html,body{background:var(--bg)!important;color:var(--text)!important;font-family:var(--mono)!important;overflow-x:hidden;}
+h1,h2,h3,.tabs button,button,button.btn,.tag,label{
+  font-family:var(--pixel)!important;
+  letter-spacing:.03em!important;
+  border-radius:0!important;
+}
+h1{font-size:12px!important;line-height:1.7!important;color:var(--purple)!important;}
+h2{font-size:10px!important;line-height:1.6!important;color:var(--purple)!important;}
+.sub,.msg,p{font-family:var(--mono)!important;font-size:12px!important;color:var(--muted)!important;}
+button,button.btn,.tabs button{
+  font-family:var(--pixel)!important;
+  font-size:9px!important;
+  border:3px solid #000!important;
+  box-shadow:var(--retro-shadow)!important;
+  background:var(--card)!important;
+  color:var(--text)!important;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:transform .08s,box-shadow .08s;
+}
+button:hover,button.btn:hover,.tabs button:hover{
+  transform:translate(2px,2px)!important;
+  box-shadow:2px 2px 0 #000!important;
+}
+button.btn.primary,.tabs button.active{
+  background:var(--purple)!important;
+  color:#0f0a1e!important;
+}
+button.btn.danger{color:var(--red)!important;border-color:#000!important;}
+button.btn.ok{color:var(--green)!important;}
+.card,.device-row,.gate{
+  border:3px solid #000!important;
+  box-shadow:var(--retro-shadow)!important;
+  background:var(--card)!important;
+}
+.device-row.online{border-color:var(--green)!important;box-shadow:0 0 0 2px rgba(74,222,128,.25),var(--retro-shadow)!important;}
+.device-row.banned{border-color:var(--red)!important;}
+input,textarea,select{
+  font-family:var(--mono)!important;
+  border:2px solid #000!important;
+  background:#1a1030!important;
+  color:var(--text)!important;
+  box-shadow:2px 2px 0 rgba(0,0,0,.5)!important;
+  font-size:13px!important;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--purple)!important;outline:none!important;}
+table,th,td{border:2px solid #000!important;}
+th{font-family:var(--pixel)!important;font-size:8px!important;background:#241545!important;color:var(--purple)!important;}
+.tag{border:2px solid #000!important;box-shadow:2px 2px 0 #000!important;font-size:8px!important;padding:3px 6px!important;}
+.tag.ok{color:var(--green)!important;}
+.tag.banned{color:var(--red)!important;}
+@media(max-width:640px){
+  body{padding:8px;}
+  .tabs{gap:4px;flex-wrap:wrap;}
+  .tabs button{padding:8px 10px;font-size:8px!important;}
+  input,textarea,select{font-size:16px!important;}
+  button,button.btn{font-size:9px!important;}
+}
+/* ========== END ADMIN LOCK ========== */
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="loginCard" class="gate">
+    <input type="password" id="pwd" autocomplete="off" spellcheck="false" aria-label="key">
+    <p id="loginMsg" class="msg hide"></p>
+  </div>
+
+  <div id="dash" class="hide">
+    <div class="sys-bar" id="sysBar"></div>
+    <button type="button" class="btn danger" id="btnLogout" style="margin-bottom:12px">Выйти</button>
+    <nav class="tabs" id="adminTabs">
+      <button type="button" data-tab="awaiting" class="active">Ожидают</button>
+      <button type="button" data-tab="orders">Заказы</button>
+      <button type="button" data-tab="tickets">Тикеты</button>
+      <button type="button" data-tab="reviews">Отзывы</button>
+      <button type="button" data-tab="devices">Устройства</button>
+      <button type="button" data-tab="promos">Промо</button>
+      <button type="button" data-tab="prices">Цены</button>
+      <button type="button" data-tab="stats">Счётчики</button>
+      <button type="button" data-tab="banner">Баннер</button>
+    </nav>
+
+    <section id="panel-awaiting" class="panel active">
+      <div class="card"><h2>Ожидают оплату</h2><div id="awaiting"></div></div>
+    </section>
+
+    <section id="panel-orders" class="panel">
+      <div class="card"><h2>Все заказы</h2><div class="table-scroll" id="orders"></div></div>
+    </section>
+
+    <section id="panel-tickets" class="panel">
+      <div class="card"><h2>Custom / тикеты</h2><div id="tickets"></div></div>
+    </section>
+
+    <section id="panel-reviews" class="panel">
+      <div class="card">
+        <h2>Отзывы на сайте</h2>
+        <p style="font-size:11px;color:var(--muted);margin-bottom:10px">Карусель внизу главной. Без ника — «Анонимно».</p>
+        <div id="reviewsList"></div>
+        <h2 style="margin-top:16px">Добавить отзыв вручную</h2>
+        <label>Товар</label>
+        <select id="newReviewProduct">
+          <option value="UWU-001">UwU Rat</option>
+          <option value="UWU-002">Cryptor</option>
+          <option value="UWU-003">Dropper</option>
+          <option value="UWU-004">BotNet</option>
+          <option value="UWU-BND01">Bundle</option>
+        </select>
+        <label>Ник (пусто = анонимно)</label>
+        <input type="text" id="newReviewNick" maxlength="48" placeholder="Анонимно">
+        <label>Звёзды</label>
+        <select id="newReviewStars">
+          <option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option>
+        </select>
+        <label>Текст</label>
+        <textarea id="newReviewText" rows="3"></textarea>
+        <label>Фото (необязательно)</label>
+        <input type="file" id="newReviewImage" accept="image/*">
+        <button class="btn primary" id="btnAddReview">Добавить отзыв</button>
+        <p id="reviewMsg" class="msg hide"></p>
+      </div>
+    </section>
+
+    <section id="panel-devices" class="panel">
+      <div class="card">
+        <h2>Устройства (уникальные IP)</h2>
+        <p style="font-size:11px;color:var(--muted);margin-bottom:8px">Клик ЛКМ — меню: бан, личное сообщение на сайте, разбан</p>
+        <div id="devices"></div>
+      </div>
+    </section>
+
+    <section id="panel-promos" class="panel">
+      <div class="card">
+        <h2>Промокоды</h2>
+        <div id="promoList"></div>
+        <h2 style="margin-top:16px">Новый промокод</h2>
+        <label>Код (как вводит покупатель)</label>
+        <input type="text" id="newPromoCode" placeholder="SALE20">
+        <label>Скидка %</label>
+        <input type="number" id="newPromoPercent" min="1" max="90" value="10">
+        <label>Тип</label>
+        <select id="newPromoType">
+          <option value="unlimited">Без лимита</option>
+          <option value="first_order_ip">Только первый заказ (IP)</option>
+          <option value="bundle">Только bundle / Rat+Crypter</option>
+        </select>
+        <label>Лимит активаций (0 = без лимита)</label>
+        <input type="number" id="newPromoMaxUses" min="0" value="0">
+        <button class="btn primary" id="btnAddPromo">Создать промокод</button>
+        <p id="promoMsg" class="msg hide"></p>
+      </div>
+    </section>
+
+    <section id="panel-stats" class="panel">
+      <div class="card">
+        <h2>Онлайн и покупки на сайте</h2>
+        <p style="font-size:11px;color:var(--muted);margin-bottom:12px">Реальные визиты + твои цифры. «Фикс» перебивает всё. Пустое поле фикса = считать автоматически.</p>
+        <h3 style="font-size:13px;margin-bottom:8px">Онлайн в шапке</h3>
+        <label><input type="checkbox" id="statOnlineShow" checked> Показывать онлайн</label>
+        <label>Добавить к реальному (+N)</label>
+        <input type="number" id="statOnlineBoost" min="0" value="0">
+        <label>Или фиксированное число (перебивает реальное)</label>
+        <input type="number" id="statOnlineFixed" min="0" placeholder="пусто = авто">
+        <h3 style="font-size:13px;margin:16px 0 8px">Товары (Buy)</h3>
+        <div id="statProductsGrid"></div>
+        <button class="btn primary" id="btnSaveDisplayStats" style="margin-top:14px">Сохранить счётчики</button>
+        <p id="statsMsg" class="msg hide"></p>
+      </div>
+    </section>
+
+    <section id="panel-prices" class="panel">
+      <div class="card">
+        <h2>Цены на сайте (Buy)</h2>
+        <p style="font-size:11px;color:var(--muted);margin-bottom:8px">Меняешь здесь → покупатель видит после F5 на главной</p>
+        <div id="priceSummary" style="font-size:12px;margin-bottom:10px"></div>
+        <div class="price-grid" id="priceGrid"></div>
+        <button class="btn primary" id="btnSavePrices">Сохранить цены</button>
+        <p id="priceMsg" class="msg hide"></p>
+      </div>
+    </section>
+
+    <section id="panel-banner" class="panel">
+      <div class="banner-tabs">
+        <button type="button" class="active" data-btab="maint">Обновление (блок)</button>
+        <button type="button" data-btab="ad">Реклама (фото)</button>
+      </div>
+      <div class="banner-pane active" id="bannerPaneMaint">
+      <div class="card">
+        <h2>Блокирующий баннер <span class="status-pill" id="maintStatus">выкл</span></h2>
+        <p style="font-size:11px;color:var(--muted);margin-bottom:10px">Перекрывает весь сайт — нельзя кликать, пока не нажмёшь «Убрать». Без крестика у посетителя.</p>
+        <label><input type="checkbox" id="bannerEnabled"> Показывать</label>
+        <label>Текст RU</label>
+        <textarea id="bannerRu" rows="3" placeholder="Сайт на обновлении…"></textarea>
+        <label>Текст EN</label>
+        <textarea id="bannerEn" rows="3" placeholder="Site maintenance…"></textarea>
+        <label>Ссылка (необязательно)</label>
+        <input type="text" id="bannerLink" value="https://t.me/uwuratbot">
+        <div class="row">
+          <button class="btn primary" id="btnSaveBanner">Сохранить</button>
+          <button class="btn danger" id="btnClearBanner">Убрать с сайта</button>
+        </div>
+        <p id="bannerMsg" class="msg hide"></p>
+      </div>
+      </div>
+      <div class="banner-pane" id="bannerPaneAd">
+      <div class="card">
+        <h2>Реклама <span class="status-pill" id="adStatus">выкл</span></h2>
+        <p style="font-size:11px;color:var(--muted);margin-bottom:10px">Модальное окно с картинкой. Можно закрыть (крестик). Само пропадёт по времени.</p>
+        <label><input type="checkbox" id="adEnabled"> Показывать</label>
+        <label>Заголовок RU / EN</label>
+        <div class="row">
+          <input type="text" id="adTitleRu" placeholder="Заголовок RU">
+          <input type="text" id="adTitleEn" placeholder="Title EN">
+        </div>
+        <label>Текст RU</label>
+        <textarea id="adRu" rows="2"></textarea>
+        <label>Текст EN</label>
+        <textarea id="adEn" rows="2"></textarea>
+        <label>Картинка (JPG/PNG, до ~400 KB)</label>
+        <input type="file" id="adImageFile" accept="image/jpeg,image/png,image/webp">
+        <div id="adImagePreview" style="margin-top:8px"></div>
+        <label>Ссылка</label>
+        <input type="text" id="adLink" placeholder="https://t.me/uwuratbot">
+        <label><input type="checkbox" id="adShowEveryVisit" checked> Показывать при каждом заходе (после F5 снова)</label>
+        <label><input type="checkbox" id="adShowNow" checked> Показать сразу (без отложенного старта)</label>
+        <label>Начало показа <span style="color:var(--muted)">(необязательно)</span></label>
+        <input type="datetime-local" id="adStarts" disabled>
+        <label>Конец (когда пропадёт) <span style="color:var(--muted)">(необязательно)</span></label>
+        <input type="datetime-local" id="adExpires">
+        <div class="row">
+          <button class="btn primary" id="btnSaveAd">Сохранить рекламу</button>
+          <button class="btn danger" id="btnClearAd">Убрать рекламу</button>
+        </div>
+        <p id="adMsg" class="msg hide"></p>
+      </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="ctx-menu" id="ctxMenu">
+  <button type="button" data-act="ban">Забанить (IP + FP + устройство)</button>
+  <button type="button" data-act="unban">Разбанить</button>
+  <button type="button" data-act="msg">Личное сообщение на сайте</button>
+  <button type="button" data-act="clearmsg">Убрать личное сообщение</button>
+</div>
+
+<script src="/js/uwu-fp.js"></script>
+<script src="/js/uwu-extras.js"></script>
+<script src="/js/uwu-admin-notify.js"></script>
+<script>
+const API = '/api/admin';
+let token = localStorage.getItem('uwu_admin_token') || '';
+let dashData = null;
+let ctxIp = null;
+let ctxFp = '';
+let ctxDevice = '';
+let ctxBrowser = '';
+let hbTimer = null;
+let pollTimer = null;
+
+function getAdminFp() {
+  if (window.UwuFp?.get) return window.UwuFp.get();
+  try {
+    let fp = localStorage.getItem('uwu_admin_fp');
+    if (!fp) {
+      fp = (crypto.randomUUID && crypto.randomUUID()) || ('adm_' + Date.now().toString(36));
+      localStorage.setItem('uwu_admin_fp', fp);
+    }
+    return fp;
+  } catch { return ''; }
+}
+
+function stopHeartbeat() {
+  if (hbTimer) { clearInterval(hbTimer); hbTimer = null; }
+}
+
+function kickToLogin(loginText) {
+  stopHeartbeat();
+  token = '';
+  localStorage.removeItem('uwu_admin_token');
+  document.getElementById('dash').classList.add('hide');
+  document.getElementById('loginCard').classList.remove('hide');
+  if (loginText) msg(document.getElementById('loginMsg'), loginText, false);
+}
+
+function startHeartbeat() {
+  stopHeartbeat();
+  hbTimer = setInterval(async () => {
+    const r = await api('heartbeat', 'POST', {}, true);
+    if (r.error === 'session_kicked' || r.error === 'session' || r.error === 'token') {
+      kickToLogin();
+      msg(document.getElementById('loginMsg'), 'Сессия занята другим устройством', false);
+    }
+  }, 90000);
+}
+
+async function compressAdImage(file, maxW, quality) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      let w = img.width;
+      let h = img.height;
+      if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      const out = c.toDataURL('image/jpeg', quality);
+      resolve(out.length > 520000 ? c.toDataURL('image/jpeg', 0.55) : out);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('img')); };
+    img.src = url;
+  });
+}
+
+const PRICE_IDS = [
+  { id: 'UWU-001', name: 'UwU Rat' },
+  { id: 'UWU-002', name: 'Cryptor' },
+  { id: 'UWU-003', name: 'Dropper' },
+  { id: 'UWU-004', name: 'BotNet' },
+  { id: 'UWU-BND01', name: 'Bundle' }
+];
+
+function esc(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+const PROMO_ERR = {
+  code_required: 'Введи код промокода',
+  percent_invalid: 'Скидка от 1% до 90%',
+  code_percent: 'Код и скидка обязательны',
+  token: 'Сессия истекла — войди снова',
+  session: 'Сессия истекла',
+  password: 'Неверный пароль',
+  banned: 'Доступ запрещён (бан)',
+  admin_busy: 'Админка уже открыта с другого IP',
+  session_kicked: 'Сессия занята другим устройством',
+  already_processed: 'Заказ уже обработан',
+  message_required: 'Нужно сообщение для покупателя',
+  timeout: 'Таймаут API',
+  network: 'Сеть / API недоступен',
+  banner_empty: 'Заполни текст RU или EN',
+  action: 'Действие не найдено — задеплой api/admin.js',
+  http_400: 'API 400 — обнови деплой',
+  http_401: 'Нужен вход заново',
+  http_403: 'Доступ запрещён',
+  http_500: 'Ошибка сервера',
+  save_failed: 'Не сохранилось в Redis'
+};
+
+function errText(code) {
+  return PROMO_ERR[code] || code || 'Ошибка';
+}
+
+function toLocalDt(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+
+function fromLocalDt(v) {
+  if (!v) return '';
+  const d = new Date(v);
+  return Number.isNaN(d.getTime()) ? '' : d.toISOString();
+}
+
+let adImageData = '';
+
+function msg(el, text, ok) {
+  el.textContent = text;
+  el.className = 'msg ' + (ok ? 'ok' : 'err');
+  el.classList.remove('hide');
+}
+
+async function api(action, method, body, auth) {
+  const opts = { method: method || 'GET', headers: {} };
+  if (auth && token) opts.headers.Authorization = 'Bearer ' + token;
+  if (body) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 25000);
+  try {
+    const r = await fetch(API + '?action=' + action, { ...opts, signal: ctrl.signal });
+    const text = await r.text();
+    let data;
+    try { data = JSON.parse(text); } catch { data = { error: 'bad_response' }; }
+    if (!r.ok && !data.error) data.error = 'http_' + r.status;
+    return data;
+  } catch (e) {
+    return { error: e.name === 'AbortError' ? 'timeout' : 'network' };
+  } finally { clearTimeout(t); }
+}
+
+document.querySelectorAll('#adminTabs button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('#adminTabs button').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('panel-' + b.dataset.tab).classList.add('active');
+  };
+});
+
+function bindOrderActions() {
+  document.querySelectorAll('[data-ok]').forEach(b => b.onclick = async () => {
+    const customMsg = prompt('Сообщение для покупателя (после подтверждения в TG):', 'Оплата подтверждена. Скоро выдача.') || '';
+    if (!customMsg.trim()) return;
+    b.disabled = true;
+    const r = await api('approve-order', 'POST', { orderId: b.dataset.ok, message: customMsg.trim() }, true);
+    b.disabled = false;
+    if (r.error) alert('Ошибка: ' + errText(r.error));
+    else if (r.pending_pin) alert(r.hint || 'Введи 2837228337 в Telegram');
+    else loadDash();
+    if (!r.error) loadDash();
+  });
+  document.querySelectorAll('[data-no]').forEach(b => b.onclick = async () => {
+    if (!confirm('Отклонить ' + b.dataset.no + '?')) return;
+    b.disabled = true;
+    const r = await api('reject-order', 'POST', {
+      orderId: b.dataset.no,
+      message: 'Оплата не найдена. Напиши в поддержку с Order ID.'
+    }, true);
+    b.disabled = false;
+    if (r.error) alert('Ошибка: ' + errText(r.error)); else loadDash();
+  });
+}
+
+function renderSysBar(d) {
+  const el = document.getElementById('sysBar');
+  const redis = d.redisConfigured
+    ? (d.redisOk ? '<span class="ok">Redis OK</span>' : '<span class="bad">Redis ошибка</span>')
+    : '<span class="bad">Redis env нет</span>';
+  el.innerHTML = redis +
+    '<span>Заказов: <strong>' + (d.orderCount ?? (d.orders||[]).length) + '</strong></span>' +
+    '<span>Ожидают: <strong>' + (d.awaiting||[]).length + '</strong></span>' +
+    '<span>Устройств: <strong>' + (d.deviceCount ?? (d.devices||[]).length) + '</strong></span>' +
+    '<span>Визитов в логе: <strong>' + (d.visitorLogCount||0) + '</strong></span>';
+}
+
+function renderDash(d) {
+  dashData = d;
+  renderSysBar(d);
+  const ipCell = (ip) => {
+    if (!ip || ip === '-') return '<td>-</td>';
+    return '<td class="ip-click" data-ip="' + esc(ip) + '" title="Клик — бан / сообщение" style="cursor:pointer;color:var(--purple);text-decoration:underline">' + esc(ip) + '</td>';
+  };
+  const aw = d.awaiting || [];
+  document.getElementById('awaiting').innerHTML = aw.length
+    ? '<p style="font-size:10px;color:var(--muted);margin-bottom:6px">Клик по IP — бан или личное сообщение</p>' +
+      '<div class="table-scroll"><table><tr><th>ID</th><th>$</th><th>Pay</th><th>IP</th><th></th></tr>' +
+      aw.map(o => '<tr><td>' + esc(o.orderId) + '</td><td>' + (o.exactTotal||o.total) + '</td><td>' + esc(o.payment) +
+      '</td>' + ipCell(o.clientIp) + '<td><button class="btn ok" data-ok="' + o.orderId + '">✓</button> ' +
+      '<button class="btn danger" data-no="' + o.orderId + '">✗</button></td></tr>').join('') + '</table></div>'
+    : '<p style="color:var(--muted);font-size:12px">Нет ожидающих</p>';
+  bindOrderActions();
+  bindIpCells();
+
+  const ord = d.orders || [];
+  document.getElementById('orders').innerHTML = ord.length
+    ? '<p style="font-size:10px;color:var(--muted);margin-bottom:6px">Клик по IP — бан или личное сообщение</p>' +
+      '<table><tr><th>ID</th><th>Статус</th><th>$</th><th>Pay</th><th>TX</th><th>IP</th><th>Дата</th><th>TG</th><th></th></tr>' +
+      ord.map(o => '<tr><td>' + esc(o.orderId) + '</td><td><span class="tag ' + esc(o.status) + '">' + esc(o.status) +
+      '</span></td><td>' + (o.exactTotal||o.total) + '</td><td>' + esc(o.payment) + '</td><td style="max-width:90px;word-break:break-all;font-size:10px">' +
+      esc((o.txHash||'-').slice(0,18)) + '</td>' + ipCell(o.clientIp) + '<td>' + esc((o.createdAt||'').slice(0,16)) + '</td><td>' +
+      esc(o.telegram||'-') + '</td><td>' + (o.status==='pending' ? '<button class="btn ok" data-ok="'+o.orderId+'">✓</button> <button class="btn danger" data-no="'+o.orderId+'">✗</button>' : '') +
+      '</td></tr>').join('') + '</table>'
+    : '<p style="color:var(--muted)">Нет заказов в Redis. Если оплаты были — после деплоя откроются (поиск order:*).</p>';
+  bindOrderActions();
+  bindIpCells();
+
+  const tickets = d.tickets || [];
+  document.getElementById('tickets').innerHTML = tickets.length
+    ? tickets.map(t => {
+      const st = t.status || 'open';
+      const tag = st === 'closed' ? '<span class="tag banned">закрыт</span>' : (st === 'replied' ? '<span class="tag ok">ответ</span>' : '<span class="tag">открыт</span>');
+      const reply = t.adminReply ? '<p style="font-size:11px;color:var(--purple);margin-top:6px">Ответ: ' + esc(t.adminReply) + '</p>' : '';
+      const acts = st !== 'closed'
+        ? '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-treply="' + esc(t.id) + '">Ответить</button><button class="btn danger" data-tclose="' + esc(t.id) + '">Закрыть</button></div>'
+        : '';
+      return '<div class="device-row"><div style="display:flex;justify-content:space-between;gap:8px"><strong>' + esc(t.id) + '</strong>' + tag + '</div> · ' + esc((t.at||'').slice(0,16)) +
+        '<p style="font-size:12px;color:var(--muted);margin-top:6px">' + esc(t.desc) + '</p>' + reply +
+        '<p style="font-size:11px;margin-top:4px">Email: ' + esc(t.email||'-') + ' · TG: ' + esc(t.telegram||'-') +
+        ' · IP: ' + esc(t.ip||'-') + '</p>' + acts + '</div>';
+    }).join('')
+    : '<p style="color:var(--muted)">Нет тикетов</p>';
+  document.querySelectorAll('[data-tclose]').forEach(b => {
+    b.onclick = async () => {
+      if (!confirm('Закрыть тикет ' + b.dataset.tclose + '?')) return;
+      await api('ticket-close', 'POST', { id: b.dataset.tclose }, true);
+      loadDash();
+    };
+  });
+  document.querySelectorAll('[data-treply]').forEach(b => {
+    b.onclick = async () => {
+      const reply = prompt('Ответ покупателю (виден в тикете):', '') || '';
+      if (!reply.trim()) return;
+      const close = confirm('Закрыть тикет после ответа? OK — закрыть, Отмена — оставить открытым');
+      await api('ticket-reply', 'POST', { id: b.dataset.treply, reply: reply.trim(), close }, true);
+      loadDash();
+    };
+  });
+
+  const revs = d.reviews || [];
+  document.getElementById('reviewsList').innerHTML = revs.length
+    ? revs.map(r => '<div class="device-row"><div style="display:flex;justify-content:space-between;gap:8px">' +
+      '<strong>' + esc(r.nick && !r.anonymous ? r.nick : 'Анонимно') + '</strong>' +
+      '<button class="btn danger" data-rdel="' + esc(r.id) + '">Удалить</button></div>' +
+      '<p style="font-size:11px;color:var(--muted);margin-top:4px">★ ' + (r.stars||5) + ' · ' + esc(r.productId||'-') + ' · ' + esc((r.at||'').slice(0,16)) + '</p>' +
+      '<p style="font-size:12px;margin-top:4px">' + esc(r.text) + '</p></div>').join('')
+    : '<p style="color:var(--muted)">Нет отзывов</p>';
+  document.querySelectorAll('[data-rdel]').forEach(b => {
+    b.onclick = async () => {
+      if (!confirm('Удалить отзыв?')) return;
+      await api('review-delete', 'POST', { id: b.dataset.rdel }, true);
+      loadDash();
+    };
+  });
+
+  const uses = d.promoUses || {};
+  const promos = d.promos || {};
+  document.getElementById('promoList').innerHTML = Object.entries(promos).map(([id, p]) => {
+    const off = p.enabled === false;
+    const cnt = uses[(p.code||'').toLowerCase()] || 0;
+    const maxU = parseInt(p.maxUses, 10) || 0;
+    const lim = maxU > 0 ? (' / ' + maxU) : '';
+    return '<div class="promo-card' + (off ? ' off' : '') + '"><div style="flex:1;min-width:140px"><strong>' +
+      esc(p.code) + '</strong> · −' + p.percent + '%<br><span style="font-size:10px;color:var(--muted)">' +
+      esc(p.type) + ' · активаций: <strong>' + cnt + lim + '</strong></span></div>' +
+      '<button class="btn" data-toggle="' + id + '" data-en="' + (off ? '1' : '0') + '">' + (off ? 'Включить' : 'Выключить') + '</button></div>';
+  }).join('') || '<p style="color:var(--muted)">Нет промо</p>';
+  document.querySelectorAll('[data-toggle]').forEach(b => b.onclick = async () => {
+    await api('promo-toggle', 'POST', { id: b.dataset.toggle, enabled: b.dataset.en === '1' }, true);
+    loadDash();
+  });
+
+  const devs = d.devices || [];
+  let devHint = '';
+  if (!devs.length) {
+    if (!d.redisConfigured) devHint = 'Upstash не настроен в Vercel (UPSTASH_REDIS_REST_URL + TOKEN).';
+    else if (d.visitorLogCount === 0) devHint = 'Лог пуст. Открой главную сайта — визиты запишутся в Redis.';
+    else devHint = 'Есть визиты, но IP не собрались — открой сайт ещё раз.';
+  }
+  function fmtWhen(iso) {
+    if (!iso) return '—';
+    try {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso).slice(0, 19);
+      return d.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    } catch { return String(iso).slice(0, 19); }
+  }
+  document.getElementById('devices').innerHTML = devs.length
+    ? devs.map(dev => {
+      const loc = [dev.city, dev.region, dev.country].filter(Boolean).join(', ') || (dev.country || '—');
+      const status = dev.online
+        ? '<span class="tag ok" style="background:rgba(74,222,128,.2);color:var(--green)">ONLINE</span>'
+        : '<span class="tag" style="color:var(--muted)">offline</span>';
+      const ban = dev.banned ? '<span class="tag banned">BAN</span>' : '';
+      return '<div class="device-row' + (dev.banned ? ' banned' : '') + (dev.online ? ' online' : '') + '" data-ip="' + esc(dev.ip) + '" data-fp="' + esc(dev.fp||'') + '" data-device="' + esc(dev.device||'') + '" data-browser="' + esc(dev.browser||'') + '">' +
+        '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap">' +
+          '<strong style="font-family:var(--mono);letter-spacing:.02em">' + esc(dev.ip) + '</strong>' +
+          '<span style="display:flex;gap:6px">' + status + ban + '</span>' +
+        '</div>' +
+        '<p style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.55">' +
+          '📍 ' + esc(loc) + '<br>' +
+          '📱 ' + esc(dev.device || '—') + ' · ' + esc(dev.browser || '—') + '<br>' +
+          '👁 визитов: <strong style="color:var(--text)">' + (dev.visits || 0) + '</strong>' +
+          ' · последний: <strong style="color:var(--text)">' + esc(fmtWhen(dev.lastAt)) + '</strong>' +
+          (dev.firstAt ? ' · первый: ' + esc(fmtWhen(dev.firstAt)) : '') +
+        '</p></div>';
+    }).join('')
+    : '<p style="color:var(--muted)">Нет устройств.</p>' + (devHint ? '<p style="font-size:11px;color:var(--muted);margin-top:6px">' + esc(devHint) + '</p>' : '');
+  document.querySelectorAll('.device-row[data-ip]').forEach(el => {
+    el.onclick = e => openCtx(e, el.dataset.ip, el.dataset.fp, el.dataset.device, el.dataset.browser);
+  });
+
+  const ds = d.displayStats || {};
+  const on = ds.online || {};
+  document.getElementById('statOnlineShow').checked = on.enabled !== false;
+  document.getElementById('statOnlineBoost').value = on.boost || 0;
+  document.getElementById('statOnlineFixed').value = on.fixed !== '' && on.fixed != null ? on.fixed : '';
+  const prods = ds.products || {};
+  document.getElementById('statProductsGrid').innerHTML = PRICE_IDS.map(p => {
+    const s = prods[p.id] || {};
+    return '<div class="price-item" style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)">' +
+      '<label style="font-weight:600">' + p.name + ' (' + p.id + ')</label>' +
+      '<label><input type="checkbox" data-sp="' + p.id + '" data-f="showSales"' + (s.showSales !== false ? ' checked' : '') + '> Показывать покупки</label>' +
+      '<label>+ к реальным покупкам</label><input type="number" min="0" data-sp="' + p.id + '" data-f="salesBoost" value="' + (s.salesBoost || 0) + '">' +
+      '<label>Фикс покупок (пусто = авто)</label><input type="number" min="0" data-sp="' + p.id + '" data-f="salesFixed" value="' + (s.salesFixed !== '' && s.salesFixed != null ? s.salesFixed : '') + '" placeholder="авто">' +
+      '<label><input type="checkbox" data-sp="' + p.id + '" data-f="showReviews"' + (s.showReviews !== false ? ' checked' : '') + '> Показывать отзывы</label>' +
+      '<label>+ к реальным отзывам</label><input type="number" min="0" data-sp="' + p.id + '" data-f="reviewsBoost" value="' + (s.reviewsBoost || 0) + '">' +
+      '<label>Фикс отзывов (пусто = авто)</label><input type="number" min="0" data-sp="' + p.id + '" data-f="reviewsFixed" value="' + (s.reviewsFixed !== '' && s.reviewsFixed != null ? s.reviewsFixed : '') + '" placeholder="авто">' +
+      '</div>';
+  }).join('');
+
+  const prices = d.prices || {};
+  document.getElementById('priceSummary').innerHTML = PRICE_IDS.map(p =>
+    '<div style="margin:4px 0"><strong>' + p.name + '</strong>: $' + (prices[p.id] ?? '—') + '</div>'
+  ).join('');
+  document.getElementById('priceGrid').innerHTML = PRICE_IDS.map(p =>
+    '<div class="price-item"><label>' + p.name + ' (' + p.id + ')</label>' +
+    '<input type="number" data-pid="' + p.id + '" value="' + (prices[p.id] ?? '') + '" min="0" step="1"></div>'
+  ).join('');
+
+  const b = d.siteBanner || {};
+  const ms = document.getElementById('maintStatus');
+  if (ms) { ms.textContent = b.enabled ? 'ВКЛ' : 'выкл'; ms.className = 'status-pill' + (b.enabled ? '' : ' off'); }
+  document.getElementById('bannerEnabled').checked = !!b.enabled;
+  document.getElementById('bannerRu').value = b.ru || '';
+  document.getElementById('bannerEn').value = b.en || '';
+  document.getElementById('bannerLink').value = b.link || 'https://t.me/uwuratbot';
+
+  const ad = d.sitePromoAd || {};
+  const as = document.getElementById('adStatus');
+  if (as) { as.textContent = ad.enabled ? 'ВКЛ' : 'выкл'; as.className = 'status-pill' + (ad.enabled ? '' : ' off'); }
+  document.getElementById('adEnabled').checked = !!ad.enabled;
+  document.getElementById('adTitleRu').value = ad.titleRu || '';
+  document.getElementById('adTitleEn').value = ad.titleEn || '';
+  document.getElementById('adRu').value = ad.ru || '';
+  document.getElementById('adEn').value = ad.en || '';
+  document.getElementById('adLink').value = ad.link || '';
+  const showNow = !ad.startsAt;
+  document.getElementById('adShowNow').checked = showNow;
+  document.getElementById('adStarts').disabled = showNow;
+  document.getElementById('adStarts').value = toLocalDt(ad.startsAt);
+  document.getElementById('adExpires').value = toLocalDt(ad.expiresAt);
+  document.getElementById('adShowEveryVisit').checked = ad.showEveryVisit !== false;
+  adImageData = ad.image || '';
+  const prev = document.getElementById('adImagePreview');
+  if (adImageData && adImageData.startsWith('data:')) {
+    prev.innerHTML = '<img src="' + adImageData.replace(/"/g, '') + '" style="max-width:200px;border-radius:2px" alt="">';
+  } else prev.innerHTML = '';
+}
+
+function bindIpCells() {
+  document.querySelectorAll('.ip-click[data-ip]').forEach(el => {
+    el.onclick = e => {
+      e.stopPropagation();
+      const ip = el.dataset.ip;
+      if (!ip || ip === '-') return;
+      openCtx(e, ip, '', '', '');
+    };
+  });
+}
+
+function openCtx(e, ip, fp, device, browser) {
+  e.stopPropagation();
+  ctxIp = ip;
+  ctxFp = fp || '';
+  ctxDevice = device || '';
+  ctxBrowser = browser || '';
+  const m = document.getElementById('ctxMenu');
+  m.classList.add('open');
+  m.style.left = Math.min(e.clientX, window.innerWidth - 210) + 'px';
+  m.style.top = Math.min(e.clientY, window.innerHeight - 180) + 'px';
+}
+
+document.addEventListener('click', () => document.getElementById('ctxMenu').classList.remove('open'));
+
+document.getElementById('ctxMenu').onclick = e => e.stopPropagation();
+document.querySelectorAll('#ctxMenu button').forEach(b => {
+  b.onclick = async () => {
+    document.getElementById('ctxMenu').classList.remove('open');
+    if (!ctxIp) return;
+    const act = b.dataset.act;
+    if (act === 'ban') {
+      const reason = prompt('Причина бана (покажется на сайте):', '') || '';
+      if (!reason.trim()) { alert('Укажи причину бана'); return; }
+      await api('ban', 'POST', { ip: ctxIp, reason: reason.trim(), fp: ctxFp, device: ctxDevice, browser: ctxBrowser }, true);
+      alert('Забанено: IP + все FP + устройство. На сайте сработает в течение ~4 сек.');
+      loadDash();
+    } else if (act === 'unban') {
+      await api('unban', 'POST', { ip: ctxIp }, true);
+      loadDash();
+    } else if (act === 'msg') {
+      const ru = prompt('Текст RU (баннер только для этого IP):', '') || '';
+      const en = prompt('Текст EN (или Enter = как RU):', ru) || ru;
+      await api('ip-message', 'POST', { ip: ctxIp, enabled: true, ru, en }, true);
+      alert('Сообщение покажется этому IP при следующем заходе');
+    } else if (act === 'clearmsg') {
+      await api('ip-message', 'POST', { ip: ctxIp, clear: true }, true);
+      loadDash();
+    }
+  };
+});
+
+async function loadDash() {
+  const d = await api('dashboard', 'GET', null, true);
+  if (d.error) {
+    const bar = document.getElementById('sysBar');
+    if (bar) bar.innerHTML = '<span class="bad">' + esc(errText(d.error)) + '</span>';
+    if (d.error === 'session' || d.error === 'token' || d.error === 'session_kicked') {
+      kickToLogin();
+    }
+    return;
+  }
+  renderDash(d);
+}
+
+async function tryDash() {
+  if (!token) return;
+  const d = await api('dashboard', 'GET', null, true);
+  if (d.error) { kickToLogin(); return; }
+  document.getElementById('loginCard').classList.add('hide');
+  document.getElementById('dash').classList.remove('hide');
+  startHeartbeat();
+  renderDash(d);
+}
+
+document.getElementById('btnLogout').onclick = async () => {
+  await api('logout', 'POST', {}, true);
+  kickToLogin();
+  msg(document.getElementById('loginMsg'), 'Вы вышли', true);
+};
+
+let reviewImageData = '';
+
+document.getElementById('newReviewImage')?.addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) { reviewImageData = ''; return; }
+  try {
+    reviewImageData = await compressAdImage(f, 800, 0.75);
+  } catch {
+    reviewImageData = '';
+    alert('Не удалось загрузить фото');
+  }
+});
+
+document.getElementById('btnAddReview').onclick = async () => {
+  const rm = document.getElementById('reviewMsg');
+  const text = (document.getElementById('newReviewText').value || '').trim();
+  if (text.length < 3) { msg(rm, 'Минимум 3 символа в тексте', false); return; }
+  const r = await api('review-add', 'POST', {
+    productId: document.getElementById('newReviewProduct').value,
+    nick: document.getElementById('newReviewNick').value.trim(),
+    stars: parseInt(document.getElementById('newReviewStars').value, 10) || 5,
+    text,
+    image: reviewImageData
+  }, true);
+  if (r.error) msg(rm, errText(r.error), false);
+  else {
+    msg(rm, 'Отзыв добавлен', true);
+    document.getElementById('newReviewText').value = '';
+    document.getElementById('newReviewNick').value = '';
+    reviewImageData = '';
+    document.getElementById('newReviewImage').value = '';
+    loadDash();
+  }
+};
+
+document.getElementById('btnAddPromo').onclick = async () => {
+  const pm = document.getElementById('promoMsg');
+  const r = await api('promo-upsert', 'POST', {
+    code: document.getElementById('newPromoCode').value.trim(),
+    percent: parseInt(document.getElementById('newPromoPercent').value, 10),
+    type: document.getElementById('newPromoType').value,
+    maxUses: parseInt(document.getElementById('newPromoMaxUses').value, 10) || 0
+  }, true);
+  if (r.error) msg(pm, errText(r.error), false);
+  else if (r.ok === false) msg(pm, 'Ответ: ' + JSON.stringify(r).slice(0, 80), false);
+  else { msg(pm, 'Промокод сохранён', true); loadDash(); }
+};
+
+document.getElementById('btnSaveDisplayStats').onclick = async () => {
+  const products = {};
+  PRICE_IDS.forEach(p => {
+    const id = p.id;
+    const get = (f) => document.querySelector('[data-sp="' + id + '"][data-f="' + f + '"]');
+    const fixedVal = v => (v === '' || v == null ? '' : parseInt(v, 10) || 0);
+    products[id] = {
+      showSales: get('showSales').checked,
+      showReviews: get('showReviews').checked,
+      salesBoost: parseInt(get('salesBoost').value, 10) || 0,
+      salesFixed: fixedVal(get('salesFixed').value),
+      reviewsBoost: parseInt(get('reviewsBoost').value, 10) || 0,
+      reviewsFixed: fixedVal(get('reviewsFixed').value)
+    };
+  });
+  const fixedRaw = document.getElementById('statOnlineFixed').value;
+  const r = await api('save-display-stats', 'POST', {
+    displayStats: {
+      online: {
+        enabled: document.getElementById('statOnlineShow').checked,
+        boost: parseInt(document.getElementById('statOnlineBoost').value, 10) || 0,
+        fixed: fixedRaw === '' ? '' : (parseInt(fixedRaw, 10) || 0)
+      },
+      products
+    }
+  }, true);
+  const el = document.getElementById('statsMsg');
+  if (r.ok) msg(el, 'Счётчики сохранены. Обнови главную (F5).', true);
+  else msg(el, errText(r.error) || 'Ошибка', false);
+};
+
+document.getElementById('btnSavePrices').onclick = async () => {
+  const prices = {};
+  document.querySelectorAll('#priceGrid input[data-pid]').forEach(inp => {
+    prices[inp.dataset.pid] = parseFloat(inp.value) || 0;
+  });
+  const r = await api('save-prices', 'POST', { prices }, true);
+  const el = document.getElementById('priceMsg');
+  if (r.ok) msg(el, 'Цены сохранены. Обнови Buy на сайте (F5).', true);
+  else msg(el, errText(r.error) || 'Ошибка сохранения', false);
+};
+
+document.getElementById('btnSaveBanner').onclick = async () => {
+  const bm = document.getElementById('bannerMsg');
+  const ru = document.getElementById('bannerRu').value.trim();
+  const en = document.getElementById('bannerEn').value.trim();
+  const r = await api('save-banner', 'POST', {
+    enabled: document.getElementById('bannerEnabled').checked,
+    mode: 'modal',
+    blocking: true,
+    dismissible: false,
+    ru: ru || en,
+    en: en || ru,
+    link: document.getElementById('bannerLink').value.trim()
+  }, true);
+  if (r.ok) msg(bm, 'Баннер на сайте (блокирует клики)', true);
+  else msg(bm, errText(r.error), false);
+};
+
+document.getElementById('btnClearBanner').onclick = async () => {
+  if (!confirm('Убрать баннер обновления с сайта?')) return;
+  const r = await api('clear-banner', 'POST', {}, true);
+  const bm = document.getElementById('bannerMsg');
+  if (r.ok) { msg(bm, 'Баннер отключён', true); loadDash(); }
+};
+
+document.getElementById('adImageFile').onchange = async e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const prev = document.getElementById('adImagePreview');
+  prev.innerHTML = '<span style="font-size:11px;color:var(--muted)">Сжимаю…</span>';
+  try {
+    adImageData = await compressAdImage(f, 960, 0.78);
+    prev.innerHTML = adImageData ? '<img src="' + adImageData + '" style="max-width:200px;border-radius:2px" alt="">' : '';
+  } catch {
+    alert('Не удалось загрузить картинку');
+    prev.innerHTML = '';
+  }
+};
+
+document.getElementById('btnSaveAd').onclick = async () => {
+  const am = document.getElementById('adMsg');
+  const r = await api('save-promo-ad', 'POST', {
+    enabled: document.getElementById('adEnabled').checked,
+    titleRu: document.getElementById('adTitleRu').value.trim(),
+    titleEn: document.getElementById('adTitleEn').value.trim(),
+    ru: document.getElementById('adRu').value.trim(),
+    en: document.getElementById('adEn').value.trim(),
+    link: document.getElementById('adLink').value.trim(),
+    image: adImageData,
+    startsAt: document.getElementById('adShowNow').checked ? '' : fromLocalDt(document.getElementById('adStarts').value),
+    expiresAt: fromLocalDt(document.getElementById('adExpires').value),
+    dismissible: true,
+    showEveryVisit: document.getElementById('adShowEveryVisit').checked
+  }, true);
+  if (r.ok) {
+    const exp = document.getElementById('adExpires').value;
+    msg(am, 'Реклама сохранена' + (exp ? ' · до ' + exp.replace('T', ' ') : ''), true);
+    loadDash();
+  } else msg(am, errText(r.error), false);
+};
+
+document.getElementById('btnClearAd').onclick = async () => {
+  if (!confirm('Убрать рекламу с сайта?')) return;
+  const r = await api('clear-promo-ad', 'POST', {}, true);
+  const am = document.getElementById('adMsg');
+  adImageData = '';
+  if (r.ok) { msg(am, 'Реклама отключена', true); loadDash(); }
+};
+
+async function fetchGeo() {
+  try {
+    const r = await fetch('https://ipwho.is/');
+    const d = await r.json();
+    if (d.success) return { ip: d.ip, country: (d.country || '?') + (d.country_code ? ' (' + d.country_code + ')' : '') };
+  } catch (e) {}
+  return { ip: 'unknown', country: 'Unknown' };
+}
+
+async function doAdminLogin() {
+  const pwd = document.getElementById('pwd').value;
+  const lm = document.getElementById('loginMsg');
+  if (!pwd) return;
+  const geo = await fetchGeo();
+  const ua = navigator.userAgent;
+  let browser = 'Other';
+  if (ua.includes('Firefox/')) browser = 'Firefox';
+  else if (ua.includes('Chrome/')) browser = 'Chrome';
+  else if (ua.includes('Safari/')) browser = 'Safari';
+  const r = await api('login', 'POST', {
+    password: pwd, country: geo.country, fp: getAdminFp(),
+    device: /Mobile|Android|iPhone/i.test(ua) ? 'Mobile' : 'Desktop',
+    browser, when: new Date().toISOString()
+  });
+  if (r.error) return msg(lm, r.hint || errText(r.error) || 'Ошибка', false);
+  const loginId = r.loginId;
+  msg(lm, 'Проверка…', true);
+  if (pollTimer) clearInterval(pollTimer);
+  pollTimer = setInterval(async () => {
+    const p = await fetch(API + '?action=login-poll&loginId=' + loginId).then(x => x.json());
+    if (p.token) {
+      clearInterval(pollTimer);
+      token = p.token;
+      localStorage.setItem('uwu_admin_token', token);
+      tryDash();
+    }
+    if (p.error === 'denied') { clearInterval(pollTimer); msg(lm, 'Отклонено', false); }
+  }, 2000);
+}
+
+document.getElementById('pwd').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); doAdminLogin(); }
+});
+
+document.querySelectorAll('.banner-tabs button').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.banner-tabs button').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.banner-pane').forEach(x => x.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.btab === 'ad' ? 'bannerPaneAd' : 'bannerPaneMaint').classList.add('active');
+  };
+});
+
+document.getElementById('adShowNow').onchange = function () {
+  document.getElementById('adStarts').disabled = this.checked;
+};
+
+if (token) tryDash();
+</script>
+</body>
+</html>

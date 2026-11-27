@@ -1,0 +1,11 @@
+{
+  "name": "uwu-exclusive",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "20.x"
+  },
+  "dependencies": {
+    "@vercel/functions": "^1.5.0"
+  }
+}

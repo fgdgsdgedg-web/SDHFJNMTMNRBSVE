@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f0a1e">
+<meta name="robots" content="noindex">
+<title>404 — UwU Exclusive</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0f0a1e;--card:#101014;--purple:#c084fc;--purple-dim:rgba(167,139,250,.28);
+  --purple-glow:rgba(167,139,250,.14);--text:#f3e8ff;--muted:rgba(240,240,244,.42);
+  --border:rgba(255,255,255,.07);--radius:14px;--mono:'JetBrains Mono',monospace;
+  --red:#f87171;
+}
+html,body{min-height:100vh;}
+body{
+  min-height:100vh;background:var(--bg);color:var(--text);
+  font-family:'Press+Start+2P',system-ui,sans-serif;overflow-x:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:max(24px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom));
+}
+.bg-live{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.bg-live .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:floatOrb 20s ease-in-out infinite;}
+.bg-live .orb1{width:min(420px,75vw);height:min(420px,75vw);background:rgba(139,92,246,.32);top:-15%;left:-10%;}
+.bg-live .orb2{width:min(300px,55vw);height:min(300px,55vw);background:rgba(167,139,250,.2);bottom:-10%;right:-5%;animation-delay:-8s;}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(139,92,246,.22),transparent 55%);
+}
+@keyframes floatOrb{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-16px)}}
+.wrap{position:relative;z-index:1;width:100%;max-width:520px;text-align:center;}
+.badge{
+  display:inline-block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--purple);margin-bottom:20px;padding:6px 14px;border-radius:20px;
+  border:1px solid var(--purple-dim);background:rgba(167,139,250,.08);
+}
+.code{
+  font-size:clamp(88px,22vw,140px);font-weight:700;line-height:1;
+  background:linear-gradient(180deg,var(--purple) 0%,rgba(167,139,250,.35) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  text-shadow:0 0 80px var(--purple-glow);
+  animation:glitch 4s ease-in-out infinite;
+}
+@keyframes glitch{
+  0%,92%,100%{transform:none;filter:none;}
+  93%{transform:translate(-2px,1px);filter:hue-rotate(20deg);}
+  95%{transform:translate(2px,-1px);}
+}
+h1{font-size:clamp(18px,4.5vw,24px);font-weight:600;margin:12px 0 10px;letter-spacing:.02em;}
+.lead{font-size:14px;line-height:1.7;color:var(--muted);margin-bottom:8px;}
+.path-box{
+  margin:20px 0;padding:12px 16px;border-radius:10px;
+  background:var(--card);border:1px solid var(--border);
+  font-family:var(--mono);font-size:11px;color:var(--muted);
+  word-break:break-all;text-align:left;
+}
+.path-box strong{display:block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);margin-bottom:6px;}
+.card{
+  margin-top:24px;padding:22px 20px;border-radius:var(--radius);
+  border:1px solid var(--border);background:var(--card);text-align:left;
+}
+.card p{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:14px;}
+.card p:last-child{margin-bottom:0;}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;justify-content:center;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:12px 22px;border-radius:10px;font-family:inherit;
+  font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .2s,border-color .2s;
+}
+.btn-primary{background:var(--purple);color:#08080c;border:none;}
+.btn-primary:hover{box-shadow:0 0 24px var(--purple-glow);transform:translateY(-1px);}
+.btn-secondary{background:transparent;color:var(--text);border:1px solid var(--border);}
+.btn-secondary:hover{border-color:var(--purple-dim);background:rgba(167,139,250,.06);}
+.hints{margin-top:28px;font-size:11px;color:var(--muted);line-height:1.8;}
+.hints a{color:var(--purple);text-decoration:none;}
+.hints a:hover{text-decoration:underline;}
+.logo-top{
+  position:fixed;top:max(14px, env(safe-area-inset-top));left:max(16px, env(safe-area-inset-left));
+  z-index:2;text-decoration:none;
+}
+.logo-top .brand{font-size:18px;font-weight:700;color:var(--purple);}
+.logo-top .sub{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:block;}
+.lang-row{margin-top:16px;display:flex;justify-content:center;gap:8px;}
+.lang-row button{
+  padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--card);
+  color:var(--muted);font-family:inherit;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;
+}
+.lang-row button.active{border-color:var(--purple-dim);color:var(--purple);}
+</style>
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><div class="orb orb1"></div><div class="orb orb2"></div></div>
+
+<a href="/" class="logo-top">
+  <span class="brand">UwU</span>
+  <span class="sub">Exclusive Edition</span>
+</a>
+
+<div class="wrap">
+  <span class="badge" id="badge">Ошибка 404</span>
+  <div class="code" aria-hidden="true">404</div>
+  <h1 id="title">Страница не найдена</h1>
+  <p class="lead" id="lead">Такого адреса нет — ссылка устарела, опечатка в URL или страница удалена.</p>
+
+  <div class="path-box" id="pathBox">
+    <strong id="pathLabel">Запрошенный путь</strong>
+    <span id="pathVal">—</span>
+  </div>
+
+  <div class="card">
+    <p id="hint1">Проверь адрес в строке браузера. Если ты переходил по старой ссылке — зайди на главную и открой раздел из меню.</p>
+    <p id="hint2">Если сайт только что обновлялся — подожди минуту и обнови страницу (F5). При повторной ошибке напиши в поддержку.</p>
+  </div>
+
+  <div class="actions">
+    <a href="/" class="btn btn-primary" id="btnHome">На главную</a>
+    <a href="https://t.me/uwuratbot" class="btn btn-secondary" id="btnSupport" target="_blank" rel="noopener">Telegram</a>
+  </div>
+
+  <div class="lang-row">
+    <button type="button" class="active" data-lang="ru">RU</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
+
+  <p class="hints" id="footerHint">
+    <a href="/">uwu-rat.vercel.app</a> · UwU Exclusive
+  </p>
+</div>
+
+<script>
+(function () {
+  const path = location.pathname || '/';
+  document.getElementById('pathVal').textContent = path;
+
+  const i18n = {
+    ru: {
+      badge: 'Ошибка 404',
+      title: 'Страница не найдена',
+      lead: 'Такого адреса нет — ссылка устарела, опечатка в URL или страница удалена.',
+      pathLabel: 'Запрошенный путь',
+      hint1: 'Проверь адрес в строке браузера. Если ты переходил по старой ссылке — зайди на главную и открой раздел из меню.',
+      hint2: 'Если сайт только что обновлялся — подожди минуту и обнови страницу (F5). При повторной ошибке напиши в поддержку.',
+      btnHome: 'На главную',
+      btnSupport: 'Поддержка'
+    },
+    en: {
+      badge: 'Error 404',
+      title: 'Page not found',
+      lead: 'This URL does not exist — broken link, typo, or the page was removed.',
+      pathLabel: 'Requested path',
+      hint1: 'Check the address bar. If you used an old bookmark, go home and open the section from the menu.',
+      hint2: 'If the site was just updated, wait a minute and refresh (F5). If it keeps failing, contact support.',
+      btnHome: 'Go home',
+      btnSupport: 'Support'
+    }
+  };
+
+  function setLang(lang) {
+    const t = i18n[lang] || i18n.ru;
+    document.documentElement.lang = lang;
+    document.getElementById('badge').textContent = t.badge;
+    document.getElementById('title').textContent = t.title;
+    document.getElementById('lead').textContent = t.lead;
+    document.getElementById('pathLabel').textContent = t.pathLabel;
+    document.getElementById('hint1').textContent = t.hint1;
+    document.getElementById('hint2').textContent = t.hint2;
+    document.getElementById('btnHome').textContent = t.btnHome;
+    document.getElementById('btnSupport').textContent = t.btnSupport;
+    document.querySelectorAll('.lang-row button').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
+    try { localStorage.setItem('uwu_lang', lang); } catch (e) {}
+  }
+
+  const saved = (function () { try { return localStorage.getItem('uwu_lang'); } catch (e) { return null; } })();
+  const browser = (navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : 'en';
+  setLang(saved === 'en' || saved === 'ru' ? saved : browser);
+
+  document.querySelectorAll('.lang-row button').forEach(b => {
+    b.addEventListener('click', () => setLang(b.dataset.lang));
+  });
+})();
+</script>
+</body>
+</html>

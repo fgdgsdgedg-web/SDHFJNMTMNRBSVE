@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UwU Status</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;border-radius:0!important;}
+:root{--bg:#0f0a1e;--card:#1e1238;--purple:#c084fc;--text:#f3e8ff;--muted:rgba(243,232,255,.55);--border:#7c3aed;--green:#4ade80;--yellow:#fbbf24;--red:#f87171;--pixel:'Press Start 2P',cursive;--mono:'JetBrains Mono',monospace;--shadow:4px 4px 0 #000;}
+body{min-height:100vh;background:var(--bg);color:var(--text);font-family:var(--mono);padding:48px 20px;}
+.wrap{max-width:560px;margin:0 auto;}
+h1{font-family:var(--pixel);font-size:14px;line-height:1.7;color:var(--purple);margin-bottom:10px;}
+.sub{color:var(--muted);font-size:12px;margin-bottom:28px;font-family:var(--mono);}
+.overall{display:flex;align-items:center;gap:12px;padding:20px;border:3px solid #000;box-shadow:var(--shadow);background:var(--card);margin-bottom:20px;}
+.dot{width:12px;height:12px;background:var(--green);box-shadow:0 0 0 2px #000;flex-shrink:0;}
+.dot.maintenance{background:var(--yellow);}
+.dot.offline{background:var(--red);}
+.svc{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border:3px solid #000;box-shadow:var(--shadow);background:var(--card);margin-bottom:10px;}
+.svc h3{font-family:var(--pixel);font-size:10px;line-height:1.5;color:var(--text);}
+.svc p{font-size:11px;color:var(--muted);margin-top:4px;font-family:var(--mono);}
+.badge{font-family:var(--pixel);font-size:8px;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border:2px solid #000;box-shadow:2px 2px 0 #000;height:fit-content;}
+.badge.online{color:var(--green);}
+.badge.maintenance{color:var(--yellow);}
+.badge.offline{color:var(--red);}
+.back{display:inline-block;margin-top:24px;color:var(--purple);text-decoration:none;font-family:var(--pixel);font-size:9px;border:3px solid #000;box-shadow:var(--shadow);padding:10px 14px;background:var(--card);}
+.back:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #000;}
+.updated{font-size:10px;color:var(--muted);margin-top:16px;font-family:var(--mono);}
+@media(max-width:480px){body{padding:24px 12px;}h1{font-size:12px;}.svc{flex-direction:column;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>UwU Service Status</h1>
+  <p class="sub">C2, builder, shop &amp; support</p>
+  <div class="overall" id="overall">
+    <span class="dot" id="overallDot"></span>
+    <div><strong id="overallLabel">Loading…</strong><p class="sub" style="margin:8px 0 0" id="overallMsg"></p></div>
+  </div>
+  <div id="services"></div>
+  <p class="updated" id="updated"></p>
+  <a class="back" href="/">← Back to shop</a>
+</div>
+<script>
+(async () => {
+  const dot = document.getElementById('overallDot');
+  const label = document.getElementById('overallLabel');
+  const msg = document.getElementById('overallMsg');
+  const svc = document.getElementById('services');
+  const upd = document.getElementById('updated');
+  try {
+    const apiUrl = (location.protocol === 'file:' ? '' : '') + '/api/status';
+    const r = await fetch(apiUrl);
+    const d = await r.json();
+    const st = d.overall || 'online';
+    dot.className = 'dot ' + (st === 'maintenance' ? 'maintenance' : st === 'offline' ? 'offline' : '');
+    label.textContent = st === 'online' ? 'All systems operational' : st === 'maintenance' ? 'Maintenance' : 'Degraded';
+    msg.textContent = d.message || '';
+    svc.innerHTML = (d.services || []).map(s =>
+      '<div class="svc"><div><h3>' + s.name + '</h3><p>' + (s.note || '') + '</p></div>' +
+      '<span class="badge ' + (s.status || 'online') + '">' + (s.status || 'online') + '</span></div>'
+    ).join('');
+    upd.textContent = 'Updated: ' + (d.updatedAt ? new Date(d.updatedAt).toLocaleString() : '—');
+  } catch (e) {
+    label.textContent = 'Could not load status';
+    msg.textContent = 'Try again later or contact support on Telegram.';
+  }
+})();
+</script>
+</body>
+</html>
